@@ -1,3 +1,9 @@
+## 0.1.2
+
+- Added documentation link.
+
+
+
 ## 0.1.1
 
 - Fixed repository and issue tracker links.
