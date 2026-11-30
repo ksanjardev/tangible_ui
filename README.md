@@ -6,7 +6,7 @@ Six smooth, physical-feeling screen effects for Flutter. Pure Flutter, no native
 📱 [Try the demo app (Android APK)](https://github.com/ksanjardev/tangible_ui/releases/latest) ·
 💻 [Source code](https://github.com/ksanjardev/tangible_ui)
 
-![Tear a list item into dust](https://raw.githubusercontent.com/ksanjardev/tangible_ui/main/screenshots/pub_dev_image1.jpg)
+![Tear a list item into dust](https://github.com/ksanjardev/tangible_ui/blob/master/screenshots/pub_dev_image1.jpg)
 
 ## Install
 
