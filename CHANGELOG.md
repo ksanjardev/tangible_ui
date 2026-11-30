@@ -1,3 +1,9 @@
+## 0.1.1
+
+- Fixed repository and issue tracker links.
+- Added screenshots and RiftToggle documentation.
+
+
 ## 0.1.0
 
 Initial release.
