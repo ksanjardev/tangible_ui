@@ -1,5 +1,7 @@
 # tangible_ui
 
+📖 Full documentation: https://sanjarkarimov.uz/packages/tangible_ui
+
 Six smooth, physical-feeling screen effects for Flutter. Pure Flutter, no native code.
 
 | Widget | What it does |
