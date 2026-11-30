@@ -2,7 +2,7 @@ name: tangible_ui
 description: >-
   Smooth physical screen effects: draggable 3D cloth, tilt-parallax diorama,
   Cover Flow, fan cards, glass shatter and a rift theme toggle.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/ksanjardev/tangible_ui
 issue_tracker: https://github.com/ksanjardev/tangible_ui/issues
 topics:
