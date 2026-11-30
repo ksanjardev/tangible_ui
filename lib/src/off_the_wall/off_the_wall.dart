@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -44,7 +43,8 @@ class OffTheWallController extends ChangeNotifier {
   void reset() => _state?._reset();
 
   void _update({bool? awake, bool? pinned, bool? dismissed}) {
-    final changed = (awake != null && awake != _awake) ||
+    final changed =
+        (awake != null && awake != _awake) ||
         (pinned != null && pinned != _pinned) ||
         (dismissed != null && dismissed != _dismissed);
     _awake = awake ?? _awake;
@@ -227,8 +227,7 @@ class OffTheWall extends StatefulWidget {
   State<OffTheWall> createState() => _OffTheWallState();
 }
 
-class _OffTheWallState extends State<OffTheWall>
-    with TickerProviderStateMixin {
+class _OffTheWallState extends State<OffTheWall> with TickerProviderStateMixin {
   final GlobalKey _boundary = GlobalKey();
   final ValueNotifier<int> _tick = ValueNotifier<int>(0);
   late final FrameLoop _loop = FrameLoop(this, _onStep);
@@ -245,8 +244,8 @@ class _OffTheWallState extends State<OffTheWall>
     duration: widget.removeDuration,
     value: 1,
   );
-  late final Animation<double> _collapseCurve =
-  CurvedAnimation(parent: _collapse, curve: Curves.easeInOutCubic);
+  late final Animation<double> _collapseCurve = CurvedAnimation(parent: _collapse, curve: Curves.easeInOutCubic);
+
   // Cross-fade from the settled cloth to the live widget (1 = all cloth).
   late final AnimationController _handoff = AnimationController(
     vsync: this,
@@ -286,10 +285,9 @@ class _OffTheWallState extends State<OffTheWall>
   }
 
   double get _shatterSeconds =>
-      (widget.shatterDuration ??
-          Duration(milliseconds: widget.shatterStyle == ShatterStyle.dust ? 900 : 1400))
+      (widget.shatterDuration ?? Duration(milliseconds: widget.shatterStyle == ShatterStyle.dust ? 900 : 1400))
           .inMicroseconds /
-          1e6;
+      1e6;
 
   @override
   void didUpdateWidget(OffTheWall old) {
@@ -341,9 +339,7 @@ class _OffTheWallState extends State<OffTheWall>
   ClothSheet _ensureSheet() {
     final size = context.size!;
     var sheet = _sheet;
-    if (sheet == null ||
-        sheet.width != size.width ||
-        sheet.height != size.height) {
+    if (sheet == null || sheet.width != size.width || sheet.height != size.height) {
       sheet = ClothSheet(
         width: size.width,
         height: size.height,
@@ -422,24 +418,28 @@ class _OffTheWallState extends State<OffTheWall>
     _holding = false;
     _handingOff = true;
     if (mounted) setState(() {});
-    unawaited(_handoff.reverse(from: 1).whenComplete(() {
-      if (!mounted) return;
-      _sheet?.reset();
-      _awake = false;
-      _handingOff = false;
-      _handoff.value = 1;
-      widget.controller?._update(awake: false, pinned: true);
-      setState(() {});
-    }));
+    unawaited(
+      _handoff.reverse(from: 1).whenComplete(() {
+        if (!mounted) return;
+        _sheet?.reset();
+        _awake = false;
+        _handingOff = false;
+        _handoff.value = 1;
+        widget.controller?._update(awake: false, pinned: true);
+        setState(() {});
+      }),
+    );
   }
 
   void _startRemove() {
     if (!mounted) return;
     setState(() => _removing = true);
     _collapse.duration = widget.removeDuration;
-    unawaited(_collapse.reverse().whenComplete(() {
-      if (mounted) widget.onRemoved?.call();
-    }));
+    unawaited(
+      _collapse.reverse().whenComplete(() {
+        if (mounted) widget.onRemoved?.call();
+      }),
+    );
   }
 
   void _onStep(double dt) {
@@ -479,9 +479,11 @@ class _OffTheWallState extends State<OffTheWall>
     } else if (widget.popOnDismiss) {
       unawaited(Navigator.of(context).maybePop());
     } else if (widget.restore) {
-      unawaited(Future<void>.delayed(widget.rehangDelay, () {
-        if (mounted && _dismissed) _reset();
-      }));
+      unawaited(
+        Future<void>.delayed(widget.rehangDelay, () {
+          if (mounted && _dismissed) _reset();
+        }),
+      );
     }
   }
 
@@ -510,61 +512,59 @@ class _OffTheWallState extends State<OffTheWall>
       _dust = dust;
       _shardTexture = dust.textureCoordinates(sx, sy);
     } else {
-      final shards = ShardSet.generate(
-        width: size.width,
-        height: size.height,
-        impact: sheet.lastGrab,
-        seed: seed,
-      );
+      final shards = ShardSet.generate(width: size.width, height: size.height, impact: sheet.lastGrab, seed: seed);
       _shards = shards;
       _shardTexture = shards.textureCoordinates(sx, sy);
     }
     _shardShift = sheet.meanShift;
     _shardCarry = sheet.meanVelocity;
-    _shatter.duration =
-        Duration(microseconds: (_shatterSeconds * 1e6).round());
+    _shatter.duration = Duration(microseconds: (_shatterSeconds * 1e6).round());
     final tex = _shardTexture!;
     final paint = _paint;
     if (paint != null) {
       _shatterPainter = _dust != null
           ? DustPainter(
-        dust: _dust!,
-        texPaint: paint,
-        texture: tex,
-        progress: _shatter,
-        shift: _shardShift,
-        carry: _shardCarry,
-        seconds: _shatterSeconds,
-      )
+              dust: _dust!,
+              texPaint: paint,
+              texture: tex,
+              progress: _shatter,
+              shift: _shardShift,
+              carry: _shardCarry,
+              seconds: _shatterSeconds,
+            )
           : ShardPainter(
-        shards: _shards!,
-        texPaint: paint,
-        texture: tex,
-        progress: _shatter,
-        shift: _shardShift,
-        carry: _shardCarry,
-        fall: 900,
-        seconds: _shatterSeconds,
-      );
+              shards: _shards!,
+              texPaint: paint,
+              texture: tex,
+              progress: _shatter,
+              shift: _shardShift,
+              carry: _shardCarry,
+              fall: 900,
+              seconds: _shatterSeconds,
+            );
     }
     setState(() {});
     // The cloth dissolves into the shards over a moment instead of cutting.
-    unawaited(_handoff.reverse(from: 1).whenComplete(() {
-      if (!mounted) return;
-      _clothHidden = true;
-      _loop.stop();
-      setState(() {});
-    }));
-    unawaited(_shatter.forward(from: 0).whenComplete(() {
-      if (!mounted || !_shattering) return;
-      _shattering = false;
-      _shards = null;
-      _dust = null;
-      _shatterPainter = null;
-      _shardTexture = null;
-      setState(() {});
-      _finishDismiss();
-    }));
+    unawaited(
+      _handoff.reverse(from: 1).whenComplete(() {
+        if (!mounted) return;
+        _clothHidden = true;
+        _loop.stop();
+        setState(() {});
+      }),
+    );
+    unawaited(
+      _shatter.forward(from: 0).whenComplete(() {
+        if (!mounted || !_shattering) return;
+        _shattering = false;
+        _shards = null;
+        _dust = null;
+        _shatterPainter = null;
+        _shardTexture = null;
+        setState(() {});
+        _finishDismiss();
+      }),
+    );
   }
 
   void _onDown(PointerDownEvent e) {

@@ -3,8 +3,8 @@ description: >-
   Smooth physical screen effects: draggable 3D cloth, tilt-parallax diorama,
   Cover Flow, fan cards, glass shatter and a rift theme toggle.
 version: 0.1.0
-repository: https://github.com/YOUR_GITHUB_NAME/tangible_ui
-issue_tracker: https://github.com/YOUR_GITHUB_NAME/tangible_ui/issues
+repository: https://github.com/ksanjardev/tangible_ui
+issue_tracker: https://github.com/ksanjardev/tangible_ui/issues
 topics:
   - animation
   - ui
