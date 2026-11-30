@@ -1,8 +1,26 @@
 # tangible_ui
 
-📖 Full documentation: https://sanjarkarimov.uz/packages/tangible_ui
-
 Six smooth, physical-feeling screen effects for Flutter. Pure Flutter, no native code.
+
+📖 [Full documentation](https://sanjarkarimov.uz/packages/tangible_ui) ·
+📱 [Try the demo app (Android APK)](https://github.com/ksanjardev/tangible_ui/releases/latest) ·
+💻 [Source code](https://github.com/ksanjardev/tangible_ui)
+
+![Tear a list item into dust](https://raw.githubusercontent.com/ksanjardev/tangible_ui/main/screenshots/pub_dev_image1.jpg)
+
+## Install
+
+```
+flutter pub add tangible_ui
+```
+
+```dart
+import 'package:tangible_ui/tangible_ui.dart';
+```
+
+Works on Android and iOS.
+
+## Effects
 
 | Widget | What it does |
 | --- | --- |
@@ -13,24 +31,26 @@ Six smooth, physical-feeling screen effects for Flutter. Pure Flutter, no native
 | `GlassShatter` | Smashes any widget into Voronoi glass shards from the tap point. |
 | `RiftToggle` | Theme switch that tears open a glowing, lightning-edged rift. |
 
+## Quick start
+
 ```dart
 OffTheWall(child: MyScreen());
 
 GlassShatter(tapToShatter: true, child: MyScreen());
 
 RiftToggle(
-isDark: dark,
-onToggle: () => setState(() => dark = !dark),
-lightBuilder: (_) => LightScreen(),
-darkBuilder: (_) => DarkScreen(),
+  isDark: dark,
+  onToggle: () => setState(() => dark = !dark),
+  lightBuilder: (_) => LightScreen(),
+  darkBuilder: (_) => DarkScreen(),
 );
 
 DioramaHost(
-tilt: myTiltSource, // any TiltSource; GyroIntegrator does the maths
-child: Stack(children: [
-background,
-Lifted(depth: 24, shape: myShape, child: foreground),
-]),
+  tilt: myTiltSource, // any TiltSource; GyroIntegrator does the maths
+  child: Stack(children: [
+    background,
+    Lifted(depth: 24, shape: myShape, child: foreground),
+  ]),
 );
 ```
 
@@ -38,12 +58,12 @@ Lifted(depth: 24, shape: myShape, child: foreground),
 
 ```dart
 RiftToggle(
-  style: RiftStyle.rift,      // rift (full), portal (calm), ring (ring only), wipe (nothing drawn)
+  style: RiftStyle.rift,        // rift (full), portal (calm), ring (ring only), wipe (nothing drawn)
   riftColor: Color(0xFF00E5FF), // any colour; null = no colour at all
   sparkColors: [Colors.white],  // optional; default is derived from riftColor
-  origin: RiftOrigin.tap,     // or RiftOrigin.center
+  origin: RiftOrigin.tap,       // or RiftOrigin.center
   curve: Curves.easeInOut,
-  vibrate: true,              // haptics (every style) + shake/wobble (rift style)
+  vibrate: true,                // haptics (every style) + shake/wobble (rift style)
   lightning: true,
   ...
 );
@@ -85,4 +105,9 @@ The package ships no sensor dependency. Implement `TiltSource` (`eye`, `start`, 
 
 ## Credits
 
-Effects are a Flutter animations inspired by [tbahlai/animations](https://github.com/tbahlai/animations).
+The effects are Flutter reimplementations inspired by Tetiana Synytsyna's
+[tbahlai/animations](https://github.com/tbahlai/animations) collection, written from scratch for Flutter.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
