@@ -83,4 +83,4 @@ The package ships no sensor dependency. Implement `TiltSource` (`eye`, `start`, 
 
 ## Credits
 
-Effects are a Flutter port of the animations in [tbahlai/animations](https://github.com/tbahlai/animations).
+Effects are a Flutter animations inspired by [tbahlai/animations](https://github.com/tbahlai/animations).
