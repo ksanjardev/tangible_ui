@@ -1,0 +1,26 @@
+name: tangible_ui_example
+description: Demo gallery for tangible_ui.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  tangible_ui:
+    path: ../
+  # Only the example talks to the gyroscope; the package itself has no native
+  # dependency. If this version stops resolving, run `flutter pub upgrade`
+  # and adjust lib/sensors_tilt.dart to the newest sensors_plus API.
+  sensors_plus: ^6.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: false

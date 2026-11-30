@@ -1,0 +1,38 @@
+name: tangible_ui
+description: >-
+  Smooth physical screen effects: draggable 3D cloth, tilt-parallax diorama,
+  Cover Flow, fan cards, glass shatter and a rift theme toggle.
+version: 0.1.0
+repository: https://github.com/YOUR_GITHUB_NAME/tangible_ui
+issue_tracker: https://github.com/YOUR_GITHUB_NAME/tangible_ui/issues
+topics:
+  - animation
+  - ui
+  - effects
+  - parallax
+  - physics
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+platforms:
+  android:
+  ios:
+
+screenshots:
+  - description: Tearing an inbox item into dust with OffTheWall.
+    path: screenshots/pub_dev_image3.jpg
+  - description: A cloth page that stretches and snaps back.
+    path: screenshots/pub_dev_image1.jpg
+  - description: Shatter animation.
+    path: screenshots/pub_dev_image2.jpg

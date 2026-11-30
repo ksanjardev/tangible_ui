@@ -1,0 +1,14 @@
+## 0.1.0
+
+Initial release.
+
+- **OffTheWall**: your widget as 3D cloth. Soft finger grip, hanging or elastic mode, pin edge,
+  rip-to-tear with `tearPull`, snap back to the live widget (`restore`), pop the route
+  (`popOnDismiss`), delete list rows with `removeOnDismiss`, and break torn pieces into glass or dust
+  (`shatterOnDismiss`, `ShatterStyle`).
+- **DioramaHost / Lifted**: tilt-parallax layers with baked shadows and edges.
+- **CoverFlow**: 3D carousel with spring snapping and infinite wrap.
+- **FanCards**: spring-driven card fan with selection.
+- **GlassShatter**: Voronoi glass shards from the impact point.
+- **RiftToggle**: portal-style theme switch, with a smooth or vibrating style and a controller.
+- No native dependencies. Tilt input through the `TiltSource` interface.
